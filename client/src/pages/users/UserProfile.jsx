@@ -1317,7 +1317,12 @@ export default function UserProfile() {
                             placeholder={t(
                               "usuarios:profile.bggPasswordPlaceholder",
                             )}
-                            autoComplete="off"
+                            name="bgg-password"
+                            // "off" lo ignora Chrome en campos password y
+                            // autocompleta la contraseña guardada de este
+                            // sitio (la de TurnoCero), que BGG rechaza.
+                            // "new-password" evita ese autofill.
+                            autoComplete="new-password"
                             onKeyDown={(e) => {
                               if (e.key === "Enter") {
                                 e.preventDefault();

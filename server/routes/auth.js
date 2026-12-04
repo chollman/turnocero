@@ -779,7 +779,7 @@ router.post(
     user.bggCredentials.connectedAt = new Date();
     user.bggCredentials.lastValidatedAt = new Date();
     user.bggCredentials.invalid = false;
-    await user.save();
+    await user.save({ validateModifiedOnly: true });
     clearSession(user._id);
 
     // Drop any cached plays/collection/OG for this username so the next
@@ -809,7 +809,7 @@ router.delete(
     user.bggCredentials.connectedAt = null;
     user.bggCredentials.lastValidatedAt = null;
     user.bggCredentials.invalid = false;
-    await user.save();
+    await user.save({ validateModifiedOnly: true });
     clearSession(user._id);
 
     res.json(user);

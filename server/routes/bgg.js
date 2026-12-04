@@ -1348,7 +1348,7 @@ router.post(
     user.bggSync.lastFullSyncCount = result.total;
     user.bggSync.lastProbedAt = now;
     user.bggSync.lastProbeOutcome = "reconciled";
-    await user.save();
+    await user.save({ validateModifiedOnly: true });
 
     // Invalida los caches derivados del log (L1 + selector "Mis juegos"): un
     // full reconcile puede haber insertado/borrado partidas → el selector debe

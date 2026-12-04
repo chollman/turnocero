@@ -400,6 +400,15 @@ describe("UserProfile — Reconciliar todo con BGG", () => {
     ).not.toBeInTheDocument();
   });
 
+  // Regresión: con autoComplete="off" Chrome igual autocompletaba la
+  // contraseña guardada del sitio (la de TurnoCero), que BGG rechaza.
+  it('marks the BGG password field as autoComplete="new-password"', () => {
+    setup({ user: { ...connectedUser, bggConnected: false } });
+    const input = screen.getByPlaceholderText(/tu password de boardgamegeek/i);
+    expect(input).toHaveAttribute("autocomplete", "new-password");
+    expect(input).toHaveAttribute("name", "bgg-password");
+  });
+
   it("calls POST /api/bgg/sync on click and shows a per-bucket success breakdown", async () => {
     let calledWith = null;
     server.use(
