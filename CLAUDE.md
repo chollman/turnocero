@@ -47,6 +47,8 @@ After that, Claude will read and write memories directly from the repo folder.
 
 ## Development Commands
 
+The server targets **Node 22.x** (pinned via `engines` in `server/package.json`, which Render respects). It needs Node ≥ 19.7 at minimum — `utils/bggAuth.js` reads BGG's login cookies with `Headers#getSetCookie()`.
+
 ```bash
 # First-time setup
 npm run install:all   # Installs both server and client deps
