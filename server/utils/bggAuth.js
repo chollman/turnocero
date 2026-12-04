@@ -133,13 +133,13 @@ async function getSessionCookie(userId) {
     sessionCache.set(key, { cookie, ts: Date.now() });
     creds.lastValidatedAt = new Date();
     creds.invalid = false;
-    await user.save();
+    await user.save({ validateModifiedOnly: true });
     return cookie;
   } catch (e) {
     if (e.status === 401) {
       creds.invalid = true;
       try {
-        await user.save();
+        await user.save({ validateModifiedOnly: true });
       } catch {
         /* non-fatal; just flag the user */
       }
