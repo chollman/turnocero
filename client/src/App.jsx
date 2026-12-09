@@ -100,6 +100,7 @@ import useVisualViewportVars from "./utils/useVisualViewportVars";
 import usePwaRouteRestore from "./hooks/usePwaRouteRestore";
 import usePushNotifRead from "./hooks/usePushNotifRead";
 import PushPrompt from "./components/shared/PushPrompt";
+import UpdateBanner from "./components/shared/UpdateBanner";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -808,6 +809,7 @@ function AppShell() {
       <ViewAsUserBanner />
       <CommitBadge />
       <PushPrompt />
+      <UpdateBanner />
     </>
   );
 }
