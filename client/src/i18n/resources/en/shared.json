@@ -142,5 +142,12 @@
     "aria": "Top-down view of the table with the players",
     "emptySeat": "open seat",
     "deleted": "deleted"
+  },
+  "appUpdate": {
+    "aria": "New version available",
+    "title": "A new version is available",
+    "text": "Reload to use the latest version of TurnoCero.",
+    "reload": "Reload",
+    "later": "Later"
   }
 }

@@ -142,5 +142,12 @@
     "aria": "Vista cenital de la mesa con los jugadores",
     "emptySeat": "lugar libre",
     "deleted": "eliminado"
+  },
+  "appUpdate": {
+    "aria": "Nueva versión disponible",
+    "title": "Hay una nueva versión",
+    "text": "Actualizá para usar la última versión de TurnoCero.",
+    "reload": "Actualizar",
+    "later": "Después"
   }
 }

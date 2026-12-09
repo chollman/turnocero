@@ -26,4 +26,7 @@ export const STORAGE_KEYS = Object.freeze({
   BANNED_MESSAGE: "bannedMessage",
   FLASH_MESSAGE: "flashMessage",
   PENDING_VERIFY_EMAIL: "turnocero_pending_verify_email",
+  // Epoch ms del último reload automático por un chunk JS que ya no existe
+  // (deploy nuevo con la pestaña abierta). Evita loops de recarga.
+  CHUNK_RELOAD_AT: "turnocero_chunk_reload_at",
 });
